@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What the copied instruction settles",
+  "description": "Nothing has to be asked for. Every value comes from the instruction, or from its default, or is found out.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "targetRepository": {
+      "type": "string",
+      "format": "uri",
+      "default": "https://github.com/Patternity/ScreenGlow",
+      "description": "The line \"Target repository:\" of the instruction. The only source for the project; never replaced by another copy of it"
+    },
+    "light": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The light in the person's own words, a product name, or a link. Default: the agent finds it"
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "linux",
+          "windows",
+          "macos"
+        ]
+      },
+      "description": "Systems to support. Default: the one the agent runs on; others if the transport allows it"
+    },
+    "consents": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "administrator-rights",
+          "camera",
+          "connected-phone",
+          "close-running-screenglow",
+          "open-pull-request"
+        ]
+      },
+      "default": [],
+      "description": "Given in advance. Whatever is missing is asked once and together, and only if it is needed"
+    }
+  }
+}

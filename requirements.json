@@ -1,0 +1,77 @@
+{
+  "$schema": "https://patternity.github.io/engiscrolls/schemas/requirements/1.0.0/schema.json",
+  "schemaVersion": "1.0.0",
+  "operatingSystems": [
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "architectures": [
+    "x86_64",
+    "aarch64 (macOS)"
+  ],
+  "agentCapabilities": [
+    "Run programs on a computer that can reach the light",
+    "Search and read public sources",
+    "Read, write, build and test code",
+    "Connect to the named light within the limits of AGENTS.md"
+  ],
+  "tools": [
+    {
+      "name": "Rust",
+      "version": "1.95 or later; checked with 1.97.1; the agent installs it itself",
+      "necessity": "required"
+    },
+    {
+      "name": "Git",
+      "necessity": "required"
+    },
+    {
+      "name": "Target repository",
+      "version": "with the driver interface of revision 70f0e477301384ae47a6e0486ee345db7d4f0ddf or later; the agent gets it itself",
+      "necessity": "required"
+    },
+    {
+      "name": "Linker and C compiler",
+      "version": "on Windows the C++ build tools of Visual Studio",
+      "necessity": "required"
+    },
+    {
+      "name": "Python",
+      "version": "3.9 or later, standard library only",
+      "necessity": "conditional",
+      "condition": "For tools/ble_survey.py on Linux and example/install.py"
+    },
+    {
+      "name": "bluetoothctl and busctl",
+      "necessity": "conditional",
+      "condition": "For tools/ble_survey.py on Linux; present on most desktops"
+    },
+    {
+      "name": "PyGObject and dbus-daemon",
+      "necessity": "conditional",
+      "condition": "Only to test tools/ble_survey.py itself"
+    },
+    {
+      "name": "Recorders such as btmon, tcpdump or adb",
+      "necessity": "optional"
+    }
+  ],
+  "network": "required",
+  "networkNotes": "Public sources for research, the target repository, GitHub for its dependency SGLP, crates.io for locked dependencies. After the first build, everything except research works offline. Tests use the loopback interface only. A driver may search for its lights in the local network.",
+  "hardware": [
+    "The light, within reach of the computer, for research and validation",
+    "None for development and tests"
+  ],
+  "elevatedPermissions": [
+    "On Windows possibly once, to install the C++ build tools",
+    "Possibly for recording Bluetooth, network or USB traffic, and for access to a serial or USB device; avoidable for many lights"
+  ],
+  "resources": [
+    "Several gigabytes of disk space for a full debug build of ScreenGlow; less with CARGO_PROFILE_DEV_DEBUG=0"
+  ],
+  "inputs": [
+    "The copied instruction with the line \"Target repository:\"",
+    "Optionally the light, in the words of the person"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://patternity.github.io/engiscrolls/schemas/manifest/2.0.0/schema.json",
+  "schemaVersion": "2.0.0",
+  "id": "screenglow-hardware-driver-development",
+  "version": "1.0.0",
+  "title": "Hardware Driver Development for ScreenGlow",
+  "description": "Copy one instruction into your AI agent and it teaches ScreenGlow your light: it finds the device, researches its protocol, writes and tests a driver, and validates it, with as little help from you as possible. Nothing is invented, and gaps are reported.",
+  "authors": [
+    "LexxXell"
+  ],
+  "license": "MIT",
+  "type": "Hardware integration",
+  "categories": [
+    "Hardware Integration",
+    "Device Drivers",
+    "Smart Lighting"
+  ],
+  "tags": [
+    "screenglow",
+    "device-driver",
+    "autonomous-agent",
+    "protocol-research",
+    "rust",
+    "led",
+    "bluetooth-le",
+    "udp",
+    "device-emulation"
+  ],
+  "difficulty": "Advanced",
+  "compatibility": [
+    "Agent Skills format",
+    "ScreenGlow 70f0e47 and later revisions with the same driver interface",
+    "Rust 1.95 or later",
+    "Linux and Windows; macOS is experimental in ScreenGlow"
+  ],
+  "maturity": "Experimental",
+  "entrypoints": {
+    "skill": "SKILL.md",
+    "scroll": "SCROLL.md",
+    "agents": "AGENTS.md",
+    "readme": "README.md"
+  },
+  "requirements": "requirements.json",
+  "cover": "assets/cover.svg",
+  "inputs": "inputs.schema.json",
+  "resources": [
+    "references/INTERVENTIONS.md",
+    "references/RESEARCH.md",
+    "references/CONTRACT.md",
+    "references/OWNERSHIP.md",
+    "references/PLATFORMS.md",
+    "references/TESTING.md",
+    "example/README.md",
+    "example/PROTOCOL.md",
+    "example/Cargo.toml",
+    "example/Cargo.lock",
+    "example/rustfmt.toml",
+    "example/install.py",
+    "example/src/lib.rs",
+    "example/src/protocol.rs",
+    "example/src/driver.rs",
+    "example/src/emulator.rs",
+    "example/src/bin/candela-bar.rs",
+    "example/tests/driver.rs",
+    "tools/ble_survey.py",
+    "tools/test_ble_survey.py",
+    "example/src/acceptance.rs",
+    "example/src/bin/acceptance.rs",
+    "example/tests/acceptance.rs",
+    "tools/ble-survey-windows/Cargo.lock",
+    "tools/ble-survey-windows/Cargo.toml",
+    "tools/ble-survey-windows/src/main.rs",
+    "tools/ble-survey-windows/src/text.rs",
+    "tools/ble-survey-windows/src/windows_ble.rs"
+  ],
+  "evidence": [
+    {
+      "path": "evidence/CLAIMS.md",
+      "level": "inspection"
+    },
+    {
+      "path": "evidence/EXAMPLE.md",
+      "level": "simulation"
+    },
+    {
+      "path": "evidence/PROVENANCE.md",
+      "level": "inspection"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "candela-driver"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+description = "Worked example of a ScreenGlow hardware driver for a fictional light bar, with an emulator and its tests."
+
+# The project this driver is for: a checkout named `project`, next to a copy of this folder. There is deliberately no address here,
+# because the example must never bring in another copy of the project than the one that was chosen.
+[dependencies]
+screenglow-core = { path = "../project/crates/screenglow-core" }
+screenglow-devices = { path = "../project/crates/screenglow-devices" }
+# ScreenGlow itself does not use the feature `net`. In its source tree this is the only additional dependency setting.
+tokio = { version = "1", features = ["net", "rt", "sync", "time"] }
+tracing = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[workspace]

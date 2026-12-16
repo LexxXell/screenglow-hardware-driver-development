@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Frames pass from the engine through the scheduler to your driver and on to the light. The light reports back. It stays reserved until it confirms that it is free.">
+  <rect width="1200" height="630" fill="#0b1016"/>
+  <rect x="60" y="180" width="190" height="130" rx="14" fill="#131b25" stroke="#46566e" stroke-width="3"/>
+  <text x="155.0" y="240" fill="#e8f0fa" font-family="sans-serif" font-size="27" text-anchor="middle">ENGINE</text>
+  <text x="155.0" y="276" fill="#95a5ba" font-family="sans-serif" font-size="19" text-anchor="middle">unchanged</text>
+  <rect x="330" y="180" width="220" height="130" rx="14" fill="#131b25" stroke="#46566e" stroke-width="3"/>
+  <text x="440.0" y="240" fill="#e8f0fa" font-family="sans-serif" font-size="27" text-anchor="middle">SCHEDULER</text>
+  <text x="440.0" y="276" fill="#95a5ba" font-family="sans-serif" font-size="19" text-anchor="middle">unchanged</text>
+  <rect x="630" y="180" width="230" height="130" rx="14" fill="#241d12" stroke="#ffb454" stroke-width="3"/>
+  <text x="745.0" y="240" fill="#e8f0fa" font-family="sans-serif" font-size="27" text-anchor="middle">YOUR DRIVER</text>
+  <text x="745.0" y="276" fill="#95a5ba" font-family="sans-serif" font-size="19" text-anchor="middle">this scroll</text>
+  <rect x="940" y="180" width="200" height="130" rx="14" fill="#131b25" stroke="#2ed6de" stroke-width="3"/>
+  <text x="1040.0" y="240" fill="#e8f0fa" font-family="sans-serif" font-size="27" text-anchor="middle">LIGHT</text>
+  <text x="1040.0" y="276" fill="#95a5ba" font-family="sans-serif" font-size="19" text-anchor="middle">any protocol</text>
+  <path d="M260 225H316 M304 215L318 225L304 235" fill="none" stroke="#9ff3f5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M560 225H616 M604 215L618 225L604 235" fill="none" stroke="#9ff3f5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M870 225H926 M914 215L928 225L914 235" fill="none" stroke="#9ff3f5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M930 268H874 M888 258L874 268L888 278" fill="none" stroke="#ffb454" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1040 320V420H440V326 M428 342L440 326L452 342" fill="none" stroke="#ffb454" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="560" y="392" width="360" height="56" rx="12" fill="#0b1016" stroke="#ffb454" stroke-width="2"/>
+  <text x="740" y="428" fill="#ffd9a0" font-family="sans-serif" font-size="23" text-anchor="middle">reserved until confirmed free</text>
+  <circle cx="965" cy="150" r="8" fill="#ff5f6d"/>
+  <circle cx="995" cy="150" r="8" fill="#ffb454"/>
+  <circle cx="1025" cy="150" r="8" fill="#7de08d"/>
+  <circle cx="1055" cy="150" r="8" fill="#2ed6de"/>
+  <circle cx="1085" cy="150" r="8" fill="#5ca0ff"/>
+  <circle cx="1115" cy="150" r="8" fill="#ac74ff"/>
+  <text x="600" y="90" fill="#ffffff" font-family="sans-serif" font-size="36" text-anchor="middle">HARDWARE DRIVER DEVELOPMENT</text>
+  <text x="600" y="545" fill="#95a5ba" font-family="sans-serif" font-size="24" text-anchor="middle">research · identity · ownership · frames · power · emulator · acceptance</text>
+</svg>
