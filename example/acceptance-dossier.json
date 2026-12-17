@@ -1,0 +1,861 @@
+{
+  "scope": {
+    "revision": "70f0e477301384ae47a6e0486ee345db7d4f0ddf",
+    "driver": "candela",
+    "model": "Synthetic acceptance fixture",
+    "firmware": "simulation",
+    "platform": "fixture",
+    "transport": "udp"
+  },
+  "operations": {
+    "backpressure": {
+      "status": "implemented_verified",
+      "requirement": "backpressure: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "brightness": {
+      "status": "implemented_verified",
+      "requirement": "brightness: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "cancellation": {
+      "status": "implemented_verified",
+      "requirement": "cancellation: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "capabilities": {
+      "status": "implemented_verified",
+      "requirement": "capabilities: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "connect": {
+      "status": "implemented_verified",
+      "requirement": "connect: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "discovery": {
+      "status": "implemented_verified",
+      "requirement": "discovery: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "encoding": {
+      "status": "implemented_verified",
+      "requirement": "encoding: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "endpoint": {
+      "status": "implemented_verified",
+      "requirement": "endpoint: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "errors": {
+      "status": "implemented_verified",
+      "requirement": "errors: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "frame_delivery": {
+      "status": "implemented_verified",
+      "requirement": "frame_delivery: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "health": {
+      "status": "implemented_verified",
+      "requirement": "health: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "identity": {
+      "status": "implemented_verified",
+      "requirement": "identity: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "initialize": {
+      "status": "implemented_verified",
+      "requirement": "initialize: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "native_points": {
+      "status": "implemented_verified",
+      "requirement": "native_points: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "ownership": {
+      "status": "implemented_verified",
+      "requirement": "ownership: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "power_off": {
+      "status": "implemented_verified",
+      "requirement": "power_off: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "power_on": {
+      "status": "implemented_verified",
+      "requirement": "power_on: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "power_state": {
+      "status": "implemented_verified",
+      "requirement": "power_state: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "rate": {
+      "status": "implemented_verified",
+      "requirement": "rate: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "realtime": {
+      "status": "implemented_verified",
+      "requirement": "realtime: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "reconnect": {
+      "status": "implemented_verified",
+      "requirement": "reconnect: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "refresh": {
+      "status": "implemented_verified",
+      "requirement": "refresh: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "registration": {
+      "status": "implemented_verified",
+      "requirement": "registration: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "release": {
+      "status": "implemented_verified",
+      "requirement": "release: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "restoration": {
+      "status": "implemented_verified",
+      "requirement": "restoration: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "shutdown": {
+      "status": "implemented_verified",
+      "requirement": "shutdown: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    },
+    "thread_setup": {
+      "status": "implemented_verified",
+      "requirement": "thread_setup: synthetic control",
+      "evidence": [
+        {
+          "kind": "emulator",
+          "ref": "synthetic Candela acceptance example",
+          "observation": "Synthetic positive fixture"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "frame_points": 18,
+    "reported_points": 18,
+    "rate_cap": 30,
+    "rate_basis": "Synthetic budget",
+    "power_on": "reported",
+    "power_off": "reported",
+    "realtime_semantics": [
+      "transient_picture"
+    ]
+  },
+  "measured": {
+    "points": 18,
+    "rate_cap": 30,
+    "power_on": {
+      "initial": false,
+      "after": true,
+      "fresh": true,
+      "confirmation": true,
+      "kind": "emulator",
+      "ref": "synthetic Candela acceptance example",
+      "observation": "Synthetic power state true"
+    },
+    "power_off": {
+      "initial": true,
+      "after": false,
+      "fresh": true,
+      "confirmation": false,
+      "kind": "emulator",
+      "ref": "synthetic Candela acceptance example",
+      "observation": "Synthetic power state false"
+    },
+    "release": {
+      "confirmed": true,
+      "kind": "emulator",
+      "ref": "synthetic Candela acceptance example",
+      "observation": "Synthetic endpoint free"
+    },
+    "realtime_semantics": {
+      "transient_picture": {
+        "observed": true,
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Preview flag observed independently"
+      }
+    }
+  },
+  "limits": {
+    "layer": "device_state",
+    "basis": "Synthetic control, not a hardware default",
+    "offered_hz": 20,
+    "min_continuous_hz": 19,
+    "max_p95_ms": 25,
+    "max_worst_ms": 45,
+    "max_convergence_ms": 45,
+    "max_stall_ms": 90,
+    "max_missed_fraction": 0.1,
+    "max_frame_age_ms": 45,
+    "max_jitter_ms": 20
+  },
+  "trace": [
+    {
+      "case": "abrupt",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "alternating",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "application",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "burst",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "continuous",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        },
+        {
+          "seq": 4,
+          "ms": 200
+        },
+        {
+          "seq": 5,
+          "ms": 250
+        },
+        {
+          "seq": 6,
+          "ms": 300
+        },
+        {
+          "seq": 7,
+          "ms": 350
+        },
+        {
+          "seq": 8,
+          "ms": 400
+        },
+        {
+          "seq": 9,
+          "ms": 450
+        },
+        {
+          "seq": 10,
+          "ms": 500
+        },
+        {
+          "seq": 11,
+          "ms": 550
+        },
+        {
+          "seq": 12,
+          "ms": 600
+        },
+        {
+          "seq": 13,
+          "ms": 650
+        },
+        {
+          "seq": 14,
+          "ms": 700
+        },
+        {
+          "seq": 15,
+          "ms": 750
+        },
+        {
+          "seq": 16,
+          "ms": 800
+        },
+        {
+          "seq": 17,
+          "ms": 850
+        },
+        {
+          "seq": 18,
+          "ms": 900
+        },
+        {
+          "seq": 19,
+          "ms": 950
+        },
+        {
+          "seq": 20,
+          "ms": 1000
+        },
+        {
+          "seq": 21,
+          "ms": 1050
+        },
+        {
+          "seq": 22,
+          "ms": 1100
+        },
+        {
+          "seq": 23,
+          "ms": 1150
+        },
+        {
+          "seq": 24,
+          "ms": 1200
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        },
+        {
+          "seq": 4,
+          "ms": 210
+        },
+        {
+          "seq": 5,
+          "ms": 260
+        },
+        {
+          "seq": 6,
+          "ms": 310
+        },
+        {
+          "seq": 7,
+          "ms": 360
+        },
+        {
+          "seq": 8,
+          "ms": 410
+        },
+        {
+          "seq": 9,
+          "ms": 460
+        },
+        {
+          "seq": 10,
+          "ms": 510
+        },
+        {
+          "seq": 11,
+          "ms": 560
+        },
+        {
+          "seq": 12,
+          "ms": 610
+        },
+        {
+          "seq": 13,
+          "ms": 660
+        },
+        {
+          "seq": 14,
+          "ms": 710
+        },
+        {
+          "seq": 15,
+          "ms": 760
+        },
+        {
+          "seq": 16,
+          "ms": 810
+        },
+        {
+          "seq": 17,
+          "ms": 860
+        },
+        {
+          "seq": 18,
+          "ms": 910
+        },
+        {
+          "seq": 19,
+          "ms": 960
+        },
+        {
+          "seq": 20,
+          "ms": 1010
+        },
+        {
+          "seq": 21,
+          "ms": 1060
+        },
+        {
+          "seq": 22,
+          "ms": 1110
+        },
+        {
+          "seq": 23,
+          "ms": 1160
+        },
+        {
+          "seq": 24,
+          "ms": 1210
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "convergence",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    },
+    {
+      "case": "stationary",
+      "layer": "device_state",
+      "source": {
+        "kind": "emulator",
+        "ref": "synthetic Candela acceptance example",
+        "observation": "Independent synthetic receive timeline"
+      },
+      "offered": [
+        {
+          "seq": 0,
+          "ms": 0
+        },
+        {
+          "seq": 1,
+          "ms": 50
+        },
+        {
+          "seq": 2,
+          "ms": 100
+        },
+        {
+          "seq": 3,
+          "ms": 150
+        }
+      ],
+      "seen": [
+        {
+          "seq": 0,
+          "ms": 10
+        },
+        {
+          "seq": 1,
+          "ms": 60
+        },
+        {
+          "seq": 2,
+          "ms": 110
+        },
+        {
+          "seq": 3,
+          "ms": 160
+        }
+      ],
+      "observed_until_ms": 1500
+    }
+  ]
+}

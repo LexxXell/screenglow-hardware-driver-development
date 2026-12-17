@@ -76,3 +76,8 @@ No driver of ScreenGlow uses them yet, so this is general knowledge and not expe
 
 Put platform code behind `#[cfg(target_os = …)]` and platform crates under `[target.'cfg(…)'.dependencies]`. On a system your light does not support, let `endpoint` answer `Configuration` with a
 sentence that says so, and `discover` return `None`. Clippy with warnings as errors runs on all three systems in the continuous integration of the project.
+
+
+## Platform acceptance
+
+For each claimed platform, pin the implementation revision, OS/transport stack, adapter path, firmware, permissions and confirmed I/O behavior. Build, run the protocol fixture, test shutdown/cancellation, then run native direct and real-application transitions on that stack. Cross compilation proves compilation only. Test which APIs own connection lifetime, whether submissions are buffered or acknowledged, which reporting path is independent of commanded state, and what remains after cancellation. A timed-out local future does not settle a system service's connection request. Document limits separately for each platform and use only already granted authority for privileged diagnostics.

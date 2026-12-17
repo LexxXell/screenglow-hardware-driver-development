@@ -3,7 +3,7 @@
 use std::time::{Duration, Instant};
 
 use candela_driver::CandelaDriver;
-use candela_driver::acceptance::{Effort, Finding, Pace, Person, alone, table, visit};
+use candela_driver::acceptance::{Effort, Expectations, Finding, Pace, Person, PowerExpectation, alone, table, visit};
 use candela_driver::emulator::{Behavior, Emulator, Request};
 use screenglow_core::model::{DeviceId, DriverId, Transport};
 use screenglow_devices::{DriverRegistry, Scheduler};
@@ -80,7 +80,7 @@ fn set_up(behavior: Behavior) -> (Emulator, Scheduler, DeviceId) {
 fn run(eye: fn(Color) -> Color, answers: bool) -> (Vec<Finding>, usize, Emulator) {
     let (bar, scheduler, device) = set_up(Behavior::default());
     let mut viewer = Viewer { bar: &bar, eye, since: Instant::now(), questions: 0, answers };
-    let findings = visit(&scheduler.handle(), &device, &mut viewer, QUICK);
+    let findings = visit(&scheduler.handle(), &device, &mut viewer, QUICK, EXPECTED, 30);
     let questions = viewer.questions;
     scheduler.close().expect("everything released");
     (findings, questions, bar)
@@ -110,15 +110,22 @@ fn no_answer_is_not_a_yes() {
     assert!(table(&findings).contains("not answered"));
 }
 
+const EXPECTED: Expectations = Expectations {
+    frame_points: 5,
+    reported_points: Some(5),
+    off: PowerExpectation::Reported,
+    on: PowerExpectation::Reported,
+};
+
 const BRIEF: Effort = Effort { rounds: 3, run: Duration::from_secs(3), rate: 30, patience: Duration::from_secs(4) };
 
 #[test]
 fn a_good_light_passes_alone() {
     let (bar, scheduler, device) = set_up(Behavior::default());
-    let findings = alone(&scheduler.handle(), &device, BRIEF);
+    let findings = alone(&scheduler.handle(), &device, BRIEF, EXPECTED);
     assert!(findings.iter().all(|finding| finding.good == Some(true)), "{}", table(&findings));
     let names: Vec<&str> = findings.iter().map(|finding| finding.what).collect();
-    assert_eq!(names, ["connects", "released", "long run", "reports off", "reports on"]);
+    assert_eq!(names, ["connects", "released", "long run", "reports off", "reports on", "final release"]);
     scheduler.close().expect("everything released");
     assert_eq!(bar.seen().session, None);
 }
@@ -127,7 +134,7 @@ fn a_good_light_passes_alone() {
 fn a_light_that_does_not_become_free_fails_alone() {
     let unanswered = vec![Request::Close; 100];
     let (_bar, scheduler, device) = set_up(Behavior { unanswered, ..Behavior::default() });
-    let findings = alone(&scheduler.handle(), &device, BRIEF);
+    let findings = alone(&scheduler.handle(), &device, BRIEF, EXPECTED);
     let last = findings.last().expect("a finding");
     assert_eq!((last.what, last.good), ("released", Some(false)), "{}", table(&findings));
 }
@@ -137,7 +144,8 @@ fn a_light_that_drops_out_fails_the_long_run() {
     let (bar, scheduler, device) = set_up(Behavior::default());
     let handle = scheduler.handle();
     let findings = std::thread::scope(|scope| {
-        let check = scope.spawn(|| alone(&handle, &device, Effort { rounds: 1, run: Duration::from_secs(8), ..BRIEF }));
+        let check = scope
+            .spawn(|| alone(&handle, &device, Effort { rounds: 1, run: Duration::from_secs(8), ..BRIEF }, EXPECTED));
         std::thread::sleep(Duration::from_millis(1500));
         bar.change(|bar| bar.unplugged = true);
         std::thread::sleep(Duration::from_millis(3500));
@@ -153,7 +161,14 @@ fn an_impossible_identity_is_reported_at_once() {
     let (_bar, scheduler, device) = set_up(Behavior::default());
     let wrong = DeviceId { value: "not a serial number".into(), ..device };
     let start = Instant::now();
-    let findings = alone(&scheduler.handle(), &wrong, Effort { patience: Duration::from_secs(60), ..BRIEF });
+    let findings = alone(&scheduler.handle(), &wrong, Effort { patience: Duration::from_secs(60), ..BRIEF }, EXPECTED);
     assert!(findings[0].detail.contains("serial number on the bar"), "{}", table(&findings));
     assert!(start.elapsed() < Duration::from_secs(10));
+}
+
+#[test]
+fn the_probe_rejects_a_self_consistent_wrong_native_count() {
+    let (_bar, scheduler, device) = set_up(Behavior { points: 20, ..Behavior::default() });
+    let findings = alone(&scheduler.handle(), &device, BRIEF, EXPECTED);
+    assert_eq!(findings[0].good, Some(false));
 }

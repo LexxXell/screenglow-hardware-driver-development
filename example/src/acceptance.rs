@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use screenglow_core::color::Rgb8;
 use screenglow_core::engine::backend::{DeviceOutput, LinkState, LinkStatus, OutputFrame};
 use screenglow_core::model::DeviceId;
-use screenglow_devices::SchedulerHandle;
+use screenglow_devices::{PowerProgress, SchedulerHandle};
 
 /// Whoever sees the light. `None` means that there was no answer.
 pub trait Person {
@@ -67,17 +67,52 @@ impl Default for Effort {
     }
 }
 
+/// Independent expectations prepared before running the probe.
+#[derive(Debug, Clone, Copy)]
+pub struct Expectations {
+    pub frame_points: usize,
+    pub reported_points: Option<u16>,
+    pub off: PowerExpectation,
+    pub on: PowerExpectation,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PowerExpectation {
+    Reported,
+    Observed,
+    Unsupported,
+}
+
+impl PowerExpectation {
+    pub fn parse(text: &str) -> Option<Self> {
+        match text {
+            "reported" => Some(Self::Reported),
+            "observed" => Some(Self::Observed),
+            "unsupported" => Some(Self::Unsupported),
+            _ => None,
+        }
+    }
+}
+
 struct Session<'a> {
     handle: &'a SchedulerHandle,
     device: &'a DeviceId,
     points: usize,
+    expected: Expectations,
+    rate: u32,
     patience: Duration,
     findings: Vec<Finding>,
 }
 
 impl<'a> Session<'a> {
-    fn new(handle: &'a SchedulerHandle, device: &'a DeviceId, patience: Duration) -> Self {
-        Self { handle, device, points: 1, patience, findings: Vec::new() }
+    fn new(
+        handle: &'a SchedulerHandle,
+        device: &'a DeviceId,
+        patience: Duration,
+        expected: Expectations,
+        rate: u32,
+    ) -> Self {
+        Self { handle, device, points: expected.frame_points, expected, rate, patience, findings: Vec::new() }
     }
 
     fn status(&self) -> LinkStatus {
@@ -85,7 +120,7 @@ impl<'a> Session<'a> {
     }
 
     fn show(&self, colors: &[Rgb8]) {
-        let frame = OutputFrame { colors: Arc::from(colors), rate: 30 };
+        let frame = OutputFrame { colors: Arc::from(colors), rate: self.rate };
         self.handle.publish(HashMap::from([(self.device.clone(), frame)]));
     }
 
@@ -101,21 +136,14 @@ impl<'a> Session<'a> {
         self.status().power
     }
 
-    /// Connects and learns the number of points. Returns how long it took.
+    /// Connects with the independent expected layout and checks the reported capabilities.
     fn connect(&mut self) -> Option<Duration> {
-        // A frame of one color starts the connection. A light with more points refuses it, and tells how many it has; one that
-        // does not know its number accepts it, and gets one color for everything.
         let start = Instant::now();
         self.fill([0, 0, 0]);
-        let refused = |session: &Self| matches!(session.status().state, LinkState::Failed(_));
-        self.until(|session| session.status().zones.is_some() || session.connected() || refused(session))?;
-        // The driver cannot use this identity at all. Waiting would change nothing.
-        if refused(self) {
-            return None;
-        }
-        self.points = self.status().zones.map_or(1, usize::from).max(1);
-        self.fill([0, 0, 0]);
-        self.until(Self::connected).map(|_| start.elapsed())
+        let failed = |session: &Self| matches!(session.status().state, LinkState::Failed(_) | LinkState::Rejected(_));
+        self.until(|session| session.connected() || failed(session))?;
+        let status = self.status();
+        (status.is_connected() && status.zones == self.expected.reported_points).then(|| start.elapsed())
     }
 
     /// Gives the light back. Returns how long it took until the driver reported it as free.
@@ -156,12 +184,17 @@ impl<'a> Session<'a> {
 }
 
 /// Everything that can be settled without a person. The light must not be used by anything else, and shows slow, dim colors.
-pub fn alone(handle: &SchedulerHandle, device: &DeviceId, effort: Effort) -> Vec<Finding> {
-    let mut session = Session::new(handle, device, effort.patience);
+pub fn alone(handle: &SchedulerHandle, device: &DeviceId, effort: Effort, expected: Expectations) -> Vec<Finding> {
+    let mut session = Session::new(handle, device, effort.patience, expected, effort.rate);
     let (mut connecting, mut releasing) = (Duration::ZERO, Duration::ZERO);
     for round in 1..=effort.rounds {
         let Some(took) = session.connect() else {
-            let detail = format!("failed in round {round}: {:?}", session.status().state);
+            let detail = format!(
+                "failed in round {round}: {:?}, expected points {:?}, reported {:?}",
+                session.status().state,
+                expected.reported_points,
+                session.status().zones
+            );
             session.record("connects", Some(false), "light", detail);
             return session.findings;
         };
@@ -186,15 +219,31 @@ pub fn alone(handle: &SchedulerHandle, device: &DeviceId, effort: Effort) -> Vec
     let (good, detail) = long_run(&session, effort);
     session.record("long run", Some(good), "driver", detail);
 
-    for (on, what) in [(false, "reports off"), (true, "reports on")] {
+    for (on, what, requirement) in [(false, "reports off", expected.off), (true, "reports on", expected.on)] {
+        if requirement == PowerExpectation::Unsupported {
+            session.record(what, None, "probe", "unsupported claim requires independent evidence");
+            continue;
+        }
+        let since = Instant::now();
         session.handle.set_power(device, on);
-        // A light that cannot report its state is not wrong. Then the question goes to the person.
         let limit = effort.patience.min(Duration::from_secs(10));
-        let told = session.within(limit, |session| session.power() == Some(on)).is_some();
-        let detail = if told { "" } else { "no report; ask in the visit" };
-        session.record(what, told.then_some(true), "light", detail);
+        let progress = |session: &Session<'_>| session.handle.power_progress(device, on, since);
+        session.within(limit, |session| progress(session).is_some_and(|p| p != PowerProgress::Pending));
+        let observed = progress(&session);
+        let good = match requirement {
+            PowerExpectation::Reported => Some(observed == Some(PowerProgress::Confirmed)),
+            PowerExpectation::Observed if observed == Some(PowerProgress::Unconfirmed) => None,
+            _ => Some(false),
+        };
+        session.record(
+            what,
+            good,
+            "scheduler",
+            format!("fresh request: {observed:?}; independent readback is still required"),
+        );
     }
-    session.fill([0, 0, 0]);
+    let released = session.release().is_some();
+    session.record("final release", Some(released), "scheduler", "independent release evidence belongs in the dossier");
     session.findings
 }
 
@@ -236,8 +285,15 @@ fn long_run(session: &Session, effort: Effort) -> (bool, String) {
 }
 
 /// The visit of a person. The light must not be used by anything else.
-pub fn visit(handle: &SchedulerHandle, device: &DeviceId, person: &mut dyn Person, pace: Pace) -> Vec<Finding> {
-    let mut visit = Session::new(handle, device, pace.patience);
+pub fn visit(
+    handle: &SchedulerHandle,
+    device: &DeviceId,
+    person: &mut dyn Person,
+    pace: Pace,
+    expected: Expectations,
+    rate: u32,
+) -> Vec<Finding> {
+    let mut visit = Session::new(handle, device, pace.patience, expected, rate);
     let Some(took) = visit.connect() else {
         let detail = format!("{:?}", visit.status().state);
         visit.record("connects", Some(false), "light", detail);
@@ -276,19 +332,25 @@ pub fn visit(handle: &SchedulerHandle, device: &DeviceId, person: &mut dyn Perso
         "",
     );
 
-    visit.fill([255, 160, 60]);
-    handle.set_power(device, false);
-    let told = visit.until(|visit| visit.power() == Some(false) || !visit.connected()).is_some()
-        && visit.power() == Some(false);
-    if told {
-        // It said so itself. That is confirmed without a question.
-        visit.record("off", Some(true), "light", "reported by the light");
-    } else {
-        visit.record("off", person.yes("Is the light completely dark now?"), "person", "the light does not report it");
+    if expected.off != PowerExpectation::Unsupported && expected.on != PowerExpectation::Unsupported {
+        visit.fill([255, 160, 60]);
+        handle.set_power(device, false);
+        let told = visit.until(|visit| visit.power() == Some(false) || !visit.connected()).is_some()
+            && visit.power() == Some(false);
+        if told {
+            visit.record("off", Some(true), "light", "reported by the light");
+        } else {
+            visit.record(
+                "off",
+                person.yes("Is the light completely dark now?"),
+                "person",
+                "the light does not report it",
+            );
+        }
+        handle.set_power(device, true);
+        std::thread::sleep(pace.step);
+        visit.record("on again", person.yes("Is it on again, in a warm orange?"), "person", "");
     }
-    handle.set_power(device, true);
-    std::thread::sleep(pace.step);
-    visit.record("on again", person.yes("Is it on again, in a warm orange?"), "person", "");
 
     person.tell("Please pull the plug of the light now. I notice it myself.");
     if let Some(noticed) = visit.until(|visit| !visit.connected()) {

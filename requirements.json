@@ -38,7 +38,7 @@
     },
     {
       "name": "Python",
-      "version": "3.9 or later, standard library only",
+      "version": "3.10 or later",
       "necessity": "conditional",
       "condition": "For tools/ble_survey.py on Linux and example/install.py"
     },

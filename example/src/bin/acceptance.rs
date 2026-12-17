@@ -2,8 +2,8 @@
 //!
 //! ```text
 //! acceptance find                                    what the drivers find, with everything needed below
-//! acceptance alone DRIVER TRANSPORT VALUE [MINUTES]  without a person; 10 minutes by default
-//! acceptance visit DRIVER TRANSPORT VALUE            with a person: about 3 minutes, answers are y, n or nothing
+//! acceptance (alone|visit) DRIVER TRANSPORT VALUE FRAME_POINTS REPORTED_POINTS_OR_0 RATE OFF ON
+//! OFF and ON are reported, observed or unsupported. Use acceptance_gate.py for complete acceptance.
 //! ```
 //!
 //! It uses `builtin_drivers`, so a driver that was registered there needs no change here. An agent whose person has no terminal
@@ -14,7 +14,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use candela_driver::CandelaDriver;
-use candela_driver::acceptance::{Effort, Pace, Person, alone, table, visit};
+use candela_driver::acceptance::{Effort, Expectations, Pace, Person, PowerExpectation, alone, table, visit};
 use screenglow_core::model::{DeviceId, DriverId, Transport};
 use screenglow_devices::{DriverOptions, Scheduler, builtin_drivers};
 
@@ -73,16 +73,42 @@ fn main() -> ExitCode {
             find(&scheduler);
             Vec::new()
         }
-        ["alone", driver, transport, value, ref minutes @ ..] => {
-            let minutes = minutes.first().and_then(|text| text.parse().ok()).unwrap_or(10);
-            let effort = Effort { run: Duration::from_secs(60 * minutes), ..Effort::default() };
-            alone(&scheduler.handle(), &device(driver, transport, value), effort)
-        }
-        ["visit", driver, transport, value] => {
-            visit(&scheduler.handle(), &device(driver, transport, value), &mut Terminal, Pace::default())
+        [action @ ("alone" | "visit"), driver, transport, value, points, reported, rate, off, on] => {
+            let parsed = || {
+                let frame_points = points
+                    .parse::<usize>()
+                    .ok()
+                    .filter(|n| (1..=usize::from(screenglow_core::model::MAX_LIGHT_POINTS)).contains(n))?;
+                let count = reported.parse::<u16>().ok()?;
+                if count != 0 && usize::from(count) != frame_points {
+                    return None;
+                }
+                let rate = rate.parse::<u32>().ok().filter(|n| *n > 0)?;
+                Some((
+                    Expectations {
+                        frame_points,
+                        reported_points: (count != 0).then_some(count),
+                        off: PowerExpectation::parse(off)?,
+                        on: PowerExpectation::parse(on)?,
+                    },
+                    rate,
+                ))
+            };
+            let Some((expected, rate)) = parsed() else {
+                eprintln!("invalid independent expectations");
+                return ExitCode::from(2);
+            };
+            let identity = device(driver, transport, value);
+            if action == "alone" {
+                alone(&scheduler.handle(), &identity, Effort { rate, ..Effort::default() }, expected)
+            } else {
+                visit(&scheduler.handle(), &identity, &mut Terminal, Pace::default(), expected, rate)
+            }
         }
         _ => {
-            eprintln!("usage: acceptance find | alone DRIVER TRANSPORT VALUE [MINUTES] | visit DRIVER TRANSPORT VALUE");
+            eprintln!(
+                "usage: acceptance find | (alone|visit) DRIVER TRANSPORT VALUE FRAME_POINTS REPORTED_POINTS_OR_0 RATE OFF ON"
+            );
             return ExitCode::from(2);
         }
     };
@@ -94,6 +120,9 @@ fn main() -> ExitCode {
         Ok(()) => println!("Every light is free again."),
         Err(problem) => println!("Not released: {problem}"),
     }
-    let good = released.is_ok() && findings.iter().all(|finding| finding.good == Some(true));
+    println!(
+        "Scheduler diagnostics only. Complete acceptance requires independent evidence and acceptance_gate.py verify."
+    );
+    let good = released.is_ok() && findings.iter().all(|finding| finding.good != Some(false));
     ExitCode::from(u8::from(!good))
 }

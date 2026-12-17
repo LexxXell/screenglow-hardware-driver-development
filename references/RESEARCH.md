@@ -108,3 +108,18 @@ Report it like this, and go on with everything that does not depend on it:
 > **Until then:** the driver works with one color for the whole light and says so.
 
 A driver that does less than hoped and says so is a result. An invented packet is not.
+
+
+## Mandatory independent evidence before implementation
+
+Record model/firmware and transport alongside each fact. For geometry verify native point count and ordering from independent readback, trusted specification with matching revision, or observed per-point addressing. Compare against the driver only after establishing the expected result. Distinguish application layout from addressable hardware and infer neither from a guessed profile or another device.
+
+| Topic | What to reproduce |
+| --- | --- |
+| Transient streaming vs persistent settings | Compare commands, flags, modes, latching and commit boundaries. Observe whether a transient frame reaches output before/without a persistent write. Preserve unrelated settings and avoid flash writes during streaming. |
+| Acknowledgment and synchronization | Establish what each response proves. Measure command submission, acknowledgment and observed color separately. Compare safe alternatives in the same scene and transport at equivalent rates. |
+| Buffering and pacing | Identify each queue and what happens under pressure. Test abrupt changes, changes after idle, burst followed by steady input, and sustained activity. Demonstrate finite admission and convergence to the latest color, including where a library queues internally. |
+| Rate, count and packet fields | Every constant needs a source or a reproducible measurement in the declared environment. A conservative diagnostic limit is experimental until verified against the device and user-facing response. |
+| Power and restoration | Independently observe both directions from the opposite initial state. Separate missing reporting from a missing command. Record reversible data, cleanup guarantees and restoration limits. |
+
+Keep both positive and negative observations and a reasoned alternative for unknowns. A successful socket write, emulator pass or state ACK cannot substitute for physical optical evidence. Treat protocol behavior as specific to a model and firmware; never reuse an undocumented constant based only on family resemblance.

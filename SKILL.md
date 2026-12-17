@@ -29,6 +29,8 @@ Then follow [SCROLL.md](SCROLL.md) from step 1. Load a reference when a step nee
 | emulator, tests, the real light, the one visit | [Testing](references/TESTING.md) |
 | wanting to see all of it in code | [Example](example/README.md) |
 
-Two rules stand above the rest. **Never invent a detail of a protocol, and never claim that hardware works without evidence**: an unknown stays unknown, and a blocker is reported with the smallest step that removes it. **Every intervention needs a reason**: if you could have found it out, it was a mistake to ask.
+Two rules stand above the rest. **Never accept a working subset.** Before implementation complete planning for every row of the [mandatory coverage matrix](references/COVERAGE.md). Before complete acceptance run its strict gate with independently justified hardware facts and native transition evidence. A default is not permission to omit a supported operation.
+
+**Never invent a detail of a protocol, and never claim that hardware works without evidence**: an unknown stays unknown, and a blocker is reported with the smallest step that removes it. **Every intervention needs a reason**: if you could have found it out, it was a mistake to ask.
 
 Finish with the driver in the checkout, its evidence, and the record of interventions.

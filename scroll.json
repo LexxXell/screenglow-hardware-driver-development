@@ -2,9 +2,9 @@
   "$schema": "https://patternity.github.io/engiscrolls/schemas/manifest/2.0.0/schema.json",
   "schemaVersion": "2.0.0",
   "id": "screenglow-hardware-driver-development",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Hardware Driver Development for ScreenGlow",
-  "description": "Copy one instruction into your AI agent and it teaches ScreenGlow your light: it finds the device, researches its protocol, writes and tests a driver, and validates it, with as little help from you as possible. Nothing is invented, and gaps are reported.",
+  "description": "Autonomous ScreenGlow device integration with a mandatory driver contract matrix, independent capability evidence and measured real-time acceptance.",
   "authors": [
     "LexxXell"
   ],
@@ -71,7 +71,11 @@
     "tools/ble-survey-windows/Cargo.toml",
     "tools/ble-survey-windows/src/main.rs",
     "tools/ble-survey-windows/src/text.rs",
-    "tools/ble-survey-windows/src/windows_ble.rs"
+    "tools/ble-survey-windows/src/windows_ble.rs",
+    "references/COVERAGE.md",
+    "example/acceptance-dossier.json",
+    "example/acceptance_gate.py",
+    "example/test_acceptance_gate.py"
   ],
   "evidence": [
     {
@@ -84,6 +88,10 @@
     },
     {
       "path": "evidence/PROVENANCE.md",
+      "level": "inspection"
+    },
+    {
+      "path": "evidence/RECONSTRUCTION.md",
       "level": "inspection"
     }
   ]

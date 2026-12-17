@@ -67,15 +67,15 @@ number of points; two colors swapped. Results for the example are in [Evidence](
 
 ## The acceptance program
 
-The [example](../example/README.md) contains a program for the real light that knows no protocol. It uses the drivers that the target registers, so it needs no change for yours. Copy the folder `example` to `work/example`, next to `work/project`, and run it there:
+The [example](../example/README.md) contains a program for the real light that knows no protocol. Run the [mandatory matrix](COVERAGE.md) before implementation. The example provides a native scheduler probe and a separate strict acceptance gate. The probe can find a device but cannot define the expected count or establish native optical delivery. Start with the dossier from the example. Replace its synthetic evidence and targets in a private copy.
 
 ```sh
-cargo run --release --bin acceptance -- find
-cargo run --release --bin acceptance -- alone DRIVER TRANSPORT VALUE      # 10 minutes, nobody needed
-cargo run --release --bin acceptance -- visit DRIVER TRANSPORT VALUE      # about 3 minutes, with the person
+python3 example/acceptance_gate.py plan PRIVATE-DOSSIER.json
+python3 example/acceptance_gate.py probe PRIVATE-DOSSIER.json --binary ACCEPTANCE_BINARY --value DEVICE_IDENTITY
+python3 example/acceptance_gate.py verify PRIVATE-DOSSIER.json
 ```
 
-It prints a table for the report and says who confirmed each line. Keep its output, and note model, firmware, system, adapter or network, and revision.
+The scheduler probe uses independently specified layout, expected reported count, rate and separate power claims. Treat its results as diagnostics. For strict acceptance attach independent measurements and evidence to the dossier, and check a final successful gate result. A scheduler release state alone cannot fill the required release observation. Keep raw identities out of reports.
 
 ## The real light, without a person
 
@@ -85,8 +85,8 @@ Do this completely before you ask anybody to look.
 | --- | --- | --- |
 | found once, with the right identity and number of points | `find` | the light |
 | connects twenty times in a row, and is free after each end | `alone` | the light, the driver |
-| carries the rate it claims for ten minutes; the delay does not grow | `alone` | the driver |
-| reports power, if it can | `alone` | the light |
+| meets the justified offered and delivered rates and latency bounds under sustained load | `alone` | the driver |
+| changes Power On and Off and reports state when supported | `alone` | the light |
 | free after the program was killed, and after it was ended while connecting | end it yourself, then `find` and `alone` again | the system, the next connection |
 | follows the screen in the application | `screenglow-cli --config-root work/profile --headless --start --seconds 60 --metrics`, with the light in `config.json` | its metrics, the light |
 | the original state is restored | its reports | the light |
@@ -108,3 +108,9 @@ Whatever is left needs eyes or hands. Ask for it once, when everything else is f
 About three minutes. Translate the questions into the language of the person. If a step is wrong, repair it and repeat only that step. If nobody is available, hand over with these lines marked "not confirmed"; that is better than waiting.
 
 An emulator can never fill these tables, and nobody but the light, a camera or a person can confirm what it shows.
+
+## Real-time acceptance and limits
+
+Predeclare device-specific targets with a verified protocol limit, known-good comparison or application requirement. Use identical input, profile, brightness, pixel layout, requested rate, platform and observation layer for comparisons. Independently mark presentation, capture, sampling, composition, publication, mailbox replacement, dispatch, encoding, transport completion and observable device output. Use a monotonic clock and correlate transitions by distinct sequence or RGB markers. Collect at least 20 offers in the continuous trace and repeat enough to expose stalls. Produce separate abrupt, alternating, burst, stationary, convergence and real-application traces. Include sustained load, idle-to-change and rapid input followed by a held color. The final held color must arrive within target and older colors must not replay over it.
+
+Record offered and delivered rate, per-frame age, latency, jitter or latency spread, stalls, missed/superseded transitions and final convergence. Preserve sample count, median, p95, p99 when supported, and maximum. The gate requires at least 100 matched events for an asserted p99 threshold. Report worst-case even if the median improves. Compare host submission, acknowledgment, device-reported state and camera/observer response as separate layers. Driver counters alone cannot prove any optical equivalence. If a valid paired camera or human timing observation is unavailable, report that scope pending. Never grant complete acceptance to a stable but arbitrarily slow driver.

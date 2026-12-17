@@ -29,11 +29,11 @@ Ask first, **once and for everything together**, for administrator rights, a cam
 
 **C. Build**
 
-8. **Read the interface**: `api.rs` of the target, then [Contract](references/CONTRACT.md). If they differ, the target is right. The scheduler already does the newest frame, rates, pauses, retries, power requests and exclusive use. You write none of these.
+8. **Block implementation until the contract is mapped.** Pin the exact target revision, read its driver API, scheduler, model and tests, draft every row in [the coverage matrix](references/COVERAGE.md), and run the plan validation. Resolve independent expected count, native modes, both power directions, supported readback and target latency before coding. Mark remaining unknowns explicitly. **Read the interface**: `api.rs` of the target, then [Contract](references/CONTRACT.md). If they differ, the target is right. The scheduler already does the newest frame, rates, pauses, retries, power requests and exclusive use. You write none of these.
 9. **Identity, then packets.** One canonical spelling for the hardware behind a name. Encoding and decoding as pure functions, tested with bytes the light or a documented source produced.
 10. **Emulator**, from the protocol document and not from your driver, with the faults of reality. See [Testing](references/TESTING.md).
 11. **Connect and release together**, then frames, then power. Decide first what proves that the light is free, see [Ownership](references/OWNERSHIP.md). Use the transport that the light and this system support best.
-12. **Register, test, and break it on purpose.** Run the checks below. Each rule needs a test that fails when the rule is broken.
+12. **Register, test, and break it on purpose.** Execute the matrix tests, capture independent timed transition traces and run the strict dossier gate. A missing, unsupported-without-evidence or unverified applicable operation blocks complete acceptance. Run the checks below. Each rule needs a test that fails when the rule is broken.
 
 **D. Prove it**
 
@@ -65,7 +65,7 @@ An existing test may assume which drivers are built in, and fail only because th
 3. Nothing in the driver is invented. Every constant has a source in the protocol document.
 4. Only the files above changed. The checks pass, including the contract tests.
 5. Every rule of the [checklist](references/TESTING.md) has a test that fails when the rule is broken. Tests need no hardware.
-6. Statements about the real light name model, firmware, system, and whether the light, the driver, a camera or a person confirmed them. Automated tests, the light's own answers and what somebody saw are kept apart.
+6. The native dossier gate passes for the declared platform, hardware, firmware and revision. Real-time results meet justified limits and distinguish command submission, transport acknowledgment, state and optical response. Statements about the real light name model, firmware, system, and whether the light, the driver, a camera or a person confirmed them. Automated tests, the light's own answers and what somebody saw are kept apart.
 7. If the driver could not be finished, the report names the blocker, what was tried, and the smallest step that would remove it.
 
 ## Recovery
